@@ -48,7 +48,7 @@ final class ArticleController extends AbstractMainController
             [
                 'defaultSortFieldName' => 'article.createdAt',
                 'defaultSortDirection' => 'desc',
-                'sortFieldAllowList' => ['article.createdAt', 'article.title'],
+                'sortFieldAllowList' => ['article.createdAt', 'article.title', 'category.name'],
             ]
         );
 

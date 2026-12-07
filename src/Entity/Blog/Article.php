@@ -29,6 +29,7 @@ class Article extends AbstractEntity
     private ?string $content = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\Url(protocols: ['http', 'https'], requireTld: true)]
     private ?string $link = null;
 
     public function getCategory(): ?Category

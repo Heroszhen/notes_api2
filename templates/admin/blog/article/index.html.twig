@@ -13,5 +13,37 @@
         </a>
     </h1>
 
+    {% include 'common/_flash_message.html.twig' %}
+
+    <table class="table table-striped mt-2">
+        <thead class="table-primary">
+            <tr>
+                <th scope="col">
+                    {{ knp_pagination_sortable(articles, 'Titre', 'article.title') }}
+                </th>
+                <th scope="col">
+                    {{ knp_pagination_sortable(articles, 'Type', 'category.name') }}
+                </th>
+                <th scope="col">
+                    {{ knp_pagination_sortable(articles, 'Ajoutée', 'article.createdAt') }}
+                </th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for article in articles %}
+            <tr>
+                <th scope="row">{{ article.title }}</th>
+                <td>{{ article.category.name }}</td>
+                <td>{{ article.createdAt|date('d/m/Y') }}</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-info me-2 mb-2" href="{{ path('app_admin_edit_blog_article', {id: article.id}) }}">Modifier</a>
+                    {# <a class="btn btn-sm btn-danger me-2 mb-2 delete-article" href="{{ path('app_admin_delete_blog_article', {id: article.id, _token: csrf_token('delete' ~ article.id)}) }}">Supprimer</a> #}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
 </section>
 {% endblock %}

@@ -38,6 +38,9 @@
             <div  class="col-12 mb-3">
                 {{ form_label(form.link) }}
                 {{ form_widget(form.link) }}
+                {% for error in form.link.vars.errors %}
+                    <div class="alert alert-danger mt-2">{{ error.message }}</div>
+                {% endfor %}
             </div>
             <div  class="col-12 mb-3">
                 {{ form_label(form.content) }}
