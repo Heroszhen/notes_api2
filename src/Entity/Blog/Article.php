@@ -8,6 +8,7 @@ use App\Entity\AbstractEntity;
 use App\Repository\Blog\ArticleRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'blog_article')]
 #[ORM\Entity(repositoryClass: ArticleRepository::class)]
@@ -15,13 +16,20 @@ class Article extends AbstractEntity
 {
     #[ORM\ManyToOne(inversedBy: 'articles')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull]
     private ?Category $category = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank]
     private ?string $content = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $link = null;
 
     public function getCategory(): ?Category
     {
@@ -55,6 +63,18 @@ class Article extends AbstractEntity
     public function setContent(string $content): static
     {
         $this->content = $content;
+
+        return $this;
+    }
+
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+
+    public function setLink(?string $link): static
+    {
+        $this->link = $link;
 
         return $this;
     }

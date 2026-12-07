@@ -4,23 +4,26 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin\Blog;
 
+use App\Controller\AbstractMainController;
+use App\Entity\Blog\Article;
+use App\Form\Blog\ArticleType;
 use App\Repository\Blog\ArticleRepository;
-// use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/blog/articles')]
 #[IsGranted('ROLE_ADMIN')]
-final class ArticleController extends AbstractController
+final class ArticleController extends AbstractMainController
 {
     public function __construct(
-        private readonly ArticleRepository $actressRepository,
+        private readonly ArticleRepository $articleRepository,
         private readonly PaginatorInterface $paginator,
-        // private readonly EntityManagerInterface $entityManager,
+        private readonly EntityManagerInterface $entityManager,
     ) {
     }
 
@@ -28,7 +31,7 @@ final class ArticleController extends AbstractController
     public function index(Request $request): Response
     {
         $openedForm = false;
-        $qb = $this->actressRepository->findBySearchForm();
+        $qb = $this->articleRepository->findBySearchForm();
         /*
         $actressSearchModel = new ActressSearchModel();
         $form = $this->createForm(ActressSearchType::class, $actressSearchModel);
@@ -45,15 +48,50 @@ final class ArticleController extends AbstractController
             [
                 'defaultSortFieldName' => 'article.createdAt',
                 'defaultSortDirection' => 'desc',
-                'sortFieldAllowList' => ['article.createdAt', 'actress.title', 'actress.birthday'],
+                'sortFieldAllowList' => ['article.createdAt', 'article.title'],
             ]
         );
 
-        $request->getSession()->set('app_admin_actresses_url', $request->getUri());
+        $request->getSession()->set('app_admin_blog_articles_url', $request->getUri());
 
         return $this->render('admin/blog/article/index.html.twig', [
             'articles' => $articles,
             'openedForm' => $openedForm,
+        ]);
+    }
+
+    #[Route('/edit/{id}', name: 'app_admin_edit_blog_article', defaults: ['id' => null], requirements: ['id' => Requirement::UUID], methods: ['GET', 'POST'])]
+    public function editVideo(Request $request, ?string $id): Response
+    {
+        $isCreated = true;
+        if (null === $id) {
+            $article = new Article();
+        } else {
+            $article = $this->articleRepository->find($id);
+
+            if (!$article instanceof Article) {
+                return $this->getRedirectionUrl($request, 'app_admin_blog_articles');
+            }
+
+            $isCreated = false;
+        }
+
+        $form = $this->createForm(ArticleType::class, $article);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->entityManager->persist($article);
+            $this->entityManager->flush();
+
+            $this->addFlash('success', 'Enregistré avec succès');
+
+            if (true === $isCreated) {
+                return $this->getRedirectionUrl($request, 'app_admin_blog_articles');
+            }
+        }
+
+        return $this->render('admin/blog/article/edit.html.twig', [
+            'form' => $form,
+            'article' => $article,
         ]);
     }
 }

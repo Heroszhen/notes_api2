@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin\Blog;
 
+use App\Controller\AbstractMainController;
 use App\Entity\Blog\Category;
 use App\Form\Blog\CategoryType;
 use App\Repository\Blog\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,7 +17,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/blog/categories')]
 #[IsGranted('ROLE_ADMIN')]
-final class CategoryController extends AbstractController
+final class CategoryController extends AbstractMainController
 {
     public function __construct(
         private readonly CategoryRepository $categoryRepository,

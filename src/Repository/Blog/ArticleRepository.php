@@ -23,7 +23,7 @@ class ArticleRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('article')
             ->leftJoin('article.category', 'category')
-            ->orderBy('video.createdAt', 'DESC');
+            ->orderBy('article.createdAt', 'DESC');
 
         return $qb;
     }

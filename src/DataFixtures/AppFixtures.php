@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Factory\ActressFactory;
+use App\Factory\Blog\ArticleFactory as BlogArticleFactory;
+use App\Factory\Blog\CategoryFactory as BlogCategoryFactory;
 use App\Factory\CategoryFactory;
 use App\Factory\DocumentFactory;
 use App\Factory\UserFactory;
@@ -22,11 +24,16 @@ class AppFixtures extends Fixture
         ]);
         UserFactory::createMany(5);
 
-        DocumentFactory::createMany(300);
+        DocumentFactory::createMany(30);
         CategoryFactory::createMany(30);
         ActressFactory::createMany(5);
-        VideoFactory::createMany(50, fn () => [
+        VideoFactory::createMany(5, fn () => [
             'actress' => ActressFactory::random(),
+        ]);
+
+        BlogCategoryFactory::createMany(10);
+        BlogArticleFactory::createMany(100, fn () => [
+            'category' => BlogCategoryFactory::random(),
         ]);
     }
 }

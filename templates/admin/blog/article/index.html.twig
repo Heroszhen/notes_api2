@@ -1,7 +1,17 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
+{% import 'common/_macros.html.twig' as util %}
+
 <section class="admin p-3" id="blog-article">
+{% include 'common/_breadcrumb.html.twig' %}
+    <h1 class="mb-4">
+        Blog Articles
+        <a href="{{ path('app_admin_edit_blog_article') }}" class="pointer" title="Ajouter un article">+</a>
+        <a class="pointer btn-filter-form" title="filtres">
+            <i class="bi bi-filter-square fs-4"></i>
+        </a>
+    </h1>
 
 </section>
 {% endblock %}

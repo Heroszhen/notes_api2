@@ -68,8 +68,9 @@
               </a>
             </li>
             <li>
-              <a>
-                Actrices
+              <a 
+                class="dropdown-item {% if app.request.attributes.get('_route') == 'app_admin_blog_articles' %}active{% endif %}" href="{{ path('app_admin_blog_articles') }}">
+                Articles
               </a>
             </li>
           </ul>

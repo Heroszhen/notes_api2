@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
@@ -36,6 +37,10 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
         'order[createdAt]' => new QueryParameter(
             property: 'createdAt',
             filter: new SortFilter(),
+        ),
+        'createdAt' => new QueryParameter(
+            filter: new DateFilter(),
+            property: 'createdAt',
         ),
     ],
 )]
