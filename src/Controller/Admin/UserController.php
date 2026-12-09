@@ -77,12 +77,12 @@ final class UserController extends AbstractMainController
     #[Route('/delete/{id}', name: 'app_admin_delete_user', requirements: ['id' => Requirement::UUID], methods: ['GET'])]
     public function deleteUser(Request $request, string $id): Response
     {
-        if (!$this->isCsrfTokenValid('delete' . $id, $request->query->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$id, $request->query->getString('_token'))) {
             return $this->json(null, Response::HTTP_FORBIDDEN);
         }
 
         $user = $this->userRepository->find($id);
-        if (!($user instanceof User)) {
+        if (!$user instanceof User) {
             return $this->json(null, Response::HTTP_NOT_FOUND);
         }
 

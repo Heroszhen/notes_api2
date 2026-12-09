@@ -179,12 +179,12 @@ final class VideoController extends AbstractMainController
             return $this->json(null, Response::HTTP_FORBIDDEN);
         }
 
-        if (!$this->isCsrfTokenValid('delete' . $id, $request->query->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$id, $request->query->getString('_token'))) {
             return $this->json(null, Response::HTTP_FORBIDDEN);
         }
 
         $video = $this->videoRepository->find($id);
-        if (!($video instanceof Video)) {
+        if (!$video instanceof Video) {
             return $this->json(null, Response::HTTP_NOT_FOUND);
         }
 
@@ -201,7 +201,7 @@ final class VideoController extends AbstractMainController
     #[Route('/delete/{id}/next', name: 'app_admin_delete_video_to_next', requirements: ['id' => Requirement::UUID], methods: ['GET'])]
     public function deleteVideoAndToNext(Request $request, string $id): Response
     {
-        if (!$this->isCsrfTokenValid('delete' . $id, $request->query->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$id, $request->query->getString('_token'))) {
             return $this->getRedirectionUrl($request, 'app_admin_videos');
         }
 
@@ -233,7 +233,7 @@ final class VideoController extends AbstractMainController
             return $this->json(null, Response::HTTP_FORBIDDEN);
         }
 
-        if (!$this->isCsrfTokenValid('patch' . $id, $request->query->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('patch'.$id, $request->query->getString('_token'))) {
             return $this->json(null, Response::HTTP_FORBIDDEN);
         }
 
