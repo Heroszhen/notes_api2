@@ -31,6 +31,7 @@
                 <td>
                     <a class="btn btn-sm btn-outline-info me-2 mb-2" href="{{ path('app_admin_edit_user', {id: user.id}) }}">Modifier</a>
                     <a class="btn btn-sm btn-danger me-2 mb-2 delete-user" href="{{ path('app_admin_delete_user', {id: user.id, _token: csrf_token('delete' ~ user.id)}) }}">Supprimer</a>
+                    <a class="btn btn-sm btn-outline-success me-2 mb-2" href="{{ path('app_admin_edit_user_password', {id: user.id}) }}">Mot de passe</a>
                 </td>
             </tr>
         {% endfor %}

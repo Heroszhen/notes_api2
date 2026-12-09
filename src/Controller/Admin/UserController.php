@@ -6,11 +6,13 @@ namespace App\Controller\Admin;
 
 use App\Controller\AbstractMainController;
 use App\Entity\User;
+use App\Form\UserPasswordType;
 use App\Form\UserType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -22,6 +24,7 @@ final class UserController extends AbstractMainController
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly EntityManagerInterface $entityManager,
+        private readonly UserPasswordHasherInterface $passwordHasher,
     ) {
     }
 
@@ -69,6 +72,35 @@ final class UserController extends AbstractMainController
         }
 
         return $this->render('admin/user/edit.html.twig', [
+            'form' => $form,
+            'user' => $user,
+        ]);
+    }
+
+    #[Route('/edit/{id}/password', name: 'app_admin_edit_user_password', requirements: ['id' => Requirement::UUID], methods: ['GET', 'POST'])]
+    public function editUserPassword(Request $request, string $id): Response
+    {
+        $user = $this->userRepository->find($id);
+        if (!$user instanceof User) {
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        $form = $this->createForm(UserPasswordType::class);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $hashedPassword = $this->passwordHasher->hashPassword(
+                $user,
+                $form->get('plainPassword')->getData()
+            );
+            $user->setPassword($hashedPassword);
+
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
+
+            $this->addFlash('success', 'Enregistré avec succès');
+        }
+
+        return $this->render('admin/user/password.html.twig', [
             'form' => $form,
             'user' => $user,
         ]);
