@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<section class="admin p-3" id="users">
+    <h1 class="mb-4">
+        Comptes
+        <a href="{{ path('app_admin_edit_user') }}" class="pointer" title="Ajouter un compte">+</a>
+    </h1>
+
+    {% include 'common/_flash_message.html.twig' %}
+
+    <table class="table table-striped mt-2">
+        <thead class="table-primary">
+            <tr>
+                <th scope="col">Mail</th>
+                <th scope="col">Rôles</th>
+                <th scope="col">Créé</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <th scope="row">{{ user.email }}</th>
+                <td>
+                    {% for role in user.roles %}
+                        {{ role }}
+                    {% endfor %}
+                </td>
+                <td>{{ user.createdAt|date('d/m/Y') }}</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-info me-2 mb-2" href="{{ path('app_admin_edit_user', {id: user.id}) }}">Modifier</a>
+                    {# <a class="btn btn-sm btn-danger me-2 mb-2 delete-article" href="{{ path('app_admin_delete_blog_article', {id: article.id, _token: csrf_token('delete' ~ article.id)}) }}">Supprimer</a> #}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

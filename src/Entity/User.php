@@ -39,6 +39,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 180)]
     #[Groups(['profile'])]
+    #[Assert\Email]
     private ?string $email = null;
 
     /**

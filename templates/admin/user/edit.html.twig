@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+{% import 'common/_macros.html.twig' as util %}
+
+<section class="admin p-3 pb-5">
+    {% include 'common/_breadcrumb.html.twig' with {'pages': [
+        { name: 'Users', link: util.list_url('app_admin_users') }
+    ]} %}
+
+    <h2 class="mb-4">
+        {% if user.createdAt is null %}
+        Ajouter un compte
+        {% else %}
+        Modifier le compte: {{ user.email }}
+        {% endif %}
+    </h2>
+
+    {% include 'common/_flash_message.html.twig' %}
+
+    {{ form_start(form) }}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-10 col-lg-6">
+                <div class="mb-3">
+                    {{ form_label(form.email) }}
+                    {{ form_widget(form.email) }}
+                    {% for error in form.email.vars.errors %}
+                        <div class="alert alert-danger mt-2">{{ error.message }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.roles) }}
+                    <div>
+                        {% for choice in form.roles %}
+                            <div class="form-check form-check-inline">
+                                {{ form_widget(choice, {attr: {class: 'form-check-input'}}) }}
+                                {{ form_label(choice, null, {label_attr: {class: 'form-check-label'}}) }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% for error in form.roles.vars.errors %}
+                        <div class="alert alert-danger mt-2">{{ error.message }}</div>
+                    {% endfor %}
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ form_end(form) }}
+</section>
+{% endblock %}
