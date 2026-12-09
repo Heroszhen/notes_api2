@@ -30,7 +30,7 @@
                 <td>{{ user.createdAt|date('d/m/Y') }}</td>
                 <td>
                     <a class="btn btn-sm btn-outline-info me-2 mb-2" href="{{ path('app_admin_edit_user', {id: user.id}) }}">Modifier</a>
-                    {# <a class="btn btn-sm btn-danger me-2 mb-2 delete-article" href="{{ path('app_admin_delete_blog_article', {id: article.id, _token: csrf_token('delete' ~ article.id)}) }}">Supprimer</a> #}
+                    <a class="btn btn-sm btn-danger me-2 mb-2 delete-user" href="{{ path('app_admin_delete_user', {id: user.id, _token: csrf_token('delete' ~ user.id)}) }}">Supprimer</a>
                 </td>
             </tr>
         {% endfor %}

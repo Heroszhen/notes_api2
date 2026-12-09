@@ -9,7 +9,6 @@ use App\Entity\User;
 use App\Form\UserType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
-// use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -23,7 +22,6 @@ final class UserController extends AbstractMainController
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly EntityManagerInterface $entityManager,
-        // private readonly LoggerInterface $log,
     ) {
     }
 
@@ -74,5 +72,23 @@ final class UserController extends AbstractMainController
             'form' => $form,
             'user' => $user,
         ]);
+    }
+
+    #[Route('/delete/{id}', name: 'app_admin_delete_user', requirements: ['id' => Requirement::UUID], methods: ['GET'])]
+    public function deleteUser(Request $request, string $id): Response
+    {
+        if (!$this->isCsrfTokenValid('delete' . $id, $request->query->getString('_token'))) {
+            return $this->json(null, Response::HTTP_FORBIDDEN);
+        }
+
+        $user = $this->userRepository->find($id);
+        if (!($user instanceof User)) {
+            return $this->json(null, Response::HTTP_NOT_FOUND);
+        }
+
+        $this->entityManager->remove($user);
+        $this->entityManager->flush();
+
+        return $this->getRedirectionUrl($request, 'app_admin_users');
     }
 }
