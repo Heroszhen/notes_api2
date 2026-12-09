@@ -118,6 +118,12 @@ final class UserController extends AbstractMainController
             return $this->json(null, Response::HTTP_NOT_FOUND);
         }
 
+        if ($user === $this->getUser()) {
+            $this->addFlash('danger', 'Vous ne pouvez pas supprimer votre propre compte.');
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
         $this->entityManager->remove($user);
         $this->entityManager->flush();
 

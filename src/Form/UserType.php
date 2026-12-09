@@ -21,7 +21,6 @@ class UserType extends AbstractType
                 'label' => 'Mail *',
                 'attr' => ['class' => 'form-control'],
                 'label_attr' => ['class' => 'form-label'],
-                'empty_data' => '',
                 'required' => true,
             ])
             ->add('roles', ChoiceType::class, [
