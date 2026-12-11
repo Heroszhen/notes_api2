@@ -1,6 +1,7 @@
 #! /bin/bash
 # deploy
 
-rm -rf assets config src templates
+rm -rf config/packages config/routes
+rm -rf assets src templates
 mkdir assets
 

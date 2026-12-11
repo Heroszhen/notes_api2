@@ -6,7 +6,9 @@ namespace App\Controller\Admin\Blog;
 
 use App\Controller\AbstractMainController;
 use App\Entity\Blog\Article;
+use App\Form\Blog\ArticleSearchType;
 use App\Form\Blog\ArticleType;
+use App\Model\Blog\ArticleSearchModel;
 use App\Repository\Blog\ArticleRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -32,14 +34,14 @@ final class ArticleController extends AbstractMainController
     {
         $openedForm = false;
         $qb = $this->articleRepository->findBySearchForm();
-        /*
-        $actressSearchModel = new ActressSearchModel();
-        $form = $this->createForm(ActressSearchType::class, $actressSearchModel);
+
+        $searchModel = new ArticleSearchModel();
+        $form = $this->createForm(ArticleSearchType::class, $searchModel);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $openedForm = true;
-            $qb = $this->actressRepository->findBySearchForm($actressSearchModel);
-        }*/
+            $qb = $this->articleRepository->findBySearchForm($searchModel);
+        }
 
         $articles = $this->paginator->paginate(
             $qb,
@@ -57,6 +59,7 @@ final class ArticleController extends AbstractMainController
         return $this->render('admin/blog/article/index.html.twig', [
             'articles' => $articles,
             'openedForm' => $openedForm,
+            'form' => $form,
         ]);
     }
 

@@ -13,6 +13,29 @@
         </a>
     </h1>
 
+    <section class="p-3 wrap-filter-form mb-3 {% if openedForm is same as (false) %}d-none{% endif %}">
+        {{ form_start(form) }}
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form_label(form.keywords) }}
+                    {{ form_widget(form.keywords) }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form_label(form.categories) }}
+                    {{ form_widget(form.categories) }}
+                </div>
+                <div class="col-6">
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </div>
+                <div class="col-6 text-end">
+                    <a class="btn btn-outline-secondary" href="{{ path('app_admin_blog_articles') }}">Reset</a>
+                </div>
+            </div>
+        </div>
+        {{ form_end(form) }}
+    </section>
+
     {% include 'common/_flash_message.html.twig' %}
 
     <table class="table table-striped mt-2">
@@ -22,7 +45,7 @@
                     {{ knp_pagination_sortable(articles, 'Titre', 'article.title') }}
                 </th>
                 <th scope="col">
-                    {{ knp_pagination_sortable(articles, 'Type', 'category.name') }}
+                    {{ knp_pagination_sortable(articles, 'Category', 'category.name') }}
                 </th>
                 <th scope="col">
                     {{ knp_pagination_sortable(articles, 'Ajoutée', 'article.createdAt') }}
