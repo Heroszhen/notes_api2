@@ -31,8 +31,8 @@ class AppFixtures extends Fixture
             'actress' => ActressFactory::random(),
         ]);
 
-        BlogCategoryFactory::createMany(10);
-        BlogArticleFactory::createMany(100, fn () => [
+        BlogCategoryFactory::createMany(3);
+        BlogArticleFactory::createMany(200, fn () => [
             'category' => BlogCategoryFactory::random(),
         ]);
     }

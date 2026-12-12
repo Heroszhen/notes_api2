@@ -39,6 +39,7 @@ final class ArticleFactory extends PersistentObjectFactory
             'content' => self::faker()->paragraph(),
             'title' => self::faker()->unique()->sentence(2),
             'category' => CategoryFactory::new(),
+            'link' => 'https://'.self::faker()->domainName(),
         ];
     }
 

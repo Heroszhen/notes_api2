@@ -4,12 +4,37 @@ declare(strict_types=1);
 
 namespace App\Entity\Blog;
 
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Entity\AbstractEntity;
 use App\Repository\Blog\ArticleRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
+#[ApiResource(
+    order: ['createdAt' => 'DESC'],
+    paginationItemsPerPage: 8,
+    parameters: [
+        'search[:property]' => new QueryParameter(
+            properties: ['title', 'category.id', 'category.name'],
+            filter: new PartialSearchFilter(),
+        ),
+        'order[createdAt]' => new QueryParameter(
+            property: 'createdAt',
+            filter: new SortFilter(),
+        ),
+    ],
+)]
+#[GetCollection(
+    uriTemplate: '/blog/articles',
+    security: "is_granted('ROLE_USER')",
+    normalizationContext: ['groups' => ['default', 'article:list']],
+)]
 #[ORM\Table(name: 'blog_article')]
 #[ORM\Entity(repositoryClass: ArticleRepository::class)]
 class Article extends AbstractEntity
@@ -19,6 +44,7 @@ class Article extends AbstractEntity
     #[Assert\NotNull]
     private ?Category $category = null;
 
+    #[Groups(['article:list'])]
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 255)]
@@ -28,6 +54,7 @@ class Article extends AbstractEntity
     #[Assert\NotBlank]
     private ?string $content = null;
 
+    #[Groups(['article:list'])]
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\Url(protocols: ['http', 'https'], requireTld: true)]
     private ?string $link = null;
