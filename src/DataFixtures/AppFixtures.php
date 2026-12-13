@@ -13,13 +13,19 @@ use App\Factory\UserFactory;
 use App\Factory\VideoFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        #[Autowire(env: 'FIXTURE_USER_EMAIL')] private readonly string $fixtureUserEmail,
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
         UserFactory::createOne([
-            'email' => 'abc@gmail.com',
+            'email' => $this->fixtureUserEmail,
             'roles' => ['ROLE_USER', 'ROLE_ADMIN'],
         ]);
         UserFactory::createMany(5);
@@ -32,7 +38,7 @@ class AppFixtures extends Fixture
         ]);
 
         BlogCategoryFactory::createMany(3);
-        BlogArticleFactory::createMany(200, fn () => [
+        BlogArticleFactory::createMany(400, fn () => [
             'category' => BlogCategoryFactory::random(),
         ]);
     }
