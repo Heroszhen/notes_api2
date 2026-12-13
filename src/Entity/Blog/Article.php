@@ -9,6 +9,7 @@ use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Entity\AbstractEntity;
@@ -38,6 +39,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 )]
 #[Post(
     uriTemplate: '/blog/articles',
+    security: "is_granted('ROLE_ADMIN')",
+    normalizationContext: ['groups' => ['default', 'article:list']],
+    denormalizationContext: ['groups' => ['article:write']],
+)]
+#[Patch(
+    uriTemplate: '/blog/articles/{id}',
+    requirements: ['id' => Requirement::UUID],
     security: "is_granted('ROLE_ADMIN')",
     normalizationContext: ['groups' => ['default', 'article:list']],
     denormalizationContext: ['groups' => ['article:write']],
