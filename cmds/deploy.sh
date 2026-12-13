@@ -1,8 +1,6 @@
 #! /bin/bash
 # deploy
 
-php bin/console c:w
-
 rm -rf var vendor assets/vendor
 composer install --no-dev --optimize-autoloader
 

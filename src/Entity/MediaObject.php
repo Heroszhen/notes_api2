@@ -12,7 +12,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 class MediaObject extends AbstractEntity
 {
     #[ORM\Column(length: 255)]
-    #[Groups(['video:o', 'actress:list', 'actress:detail'])]
+    #[Groups(['video:o', 'actress:list', 'actress:detail', 'actress_photo:read'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 255)]

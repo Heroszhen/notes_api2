@@ -59,7 +59,7 @@ class Actress extends AbstractEntity
 {
     #[ORM\Column(length: 255, unique: true)]
     #[Assert\NotBlank]
-    #[Groups(['video:o', 'actress:name', 'actress:list', 'actress:detail'])]
+    #[Groups(['video:o', 'actress:name', 'actress:list', 'actress:detail', 'actress_photo:read'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 50)]
