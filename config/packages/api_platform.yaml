@@ -13,7 +13,7 @@ api_platform:
         pagination_items_per_page: 20
         stateless: true
         cache_headers:
-            vary: ["Content-Type", "Authorization", "Origin"]
+            vary: ["Content-Type", "Authorization", "Origin", "X-API-KEY"]
     swagger:
         api_keys:
             JWT:
