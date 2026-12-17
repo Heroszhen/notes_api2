@@ -35,7 +35,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 )]
 #[GetCollection(
     uriTemplate: '/blog/articles',
-    normalizationContext: ['groups' => ['default', 'article:list']],
+    normalizationContext: ['groups' => ['default', 'article:list', 'date:read']],
 )]
 #[Post(
     uriTemplate: '/blog/articles',
