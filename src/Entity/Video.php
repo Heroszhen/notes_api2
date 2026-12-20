@@ -9,6 +9,7 @@ use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Dto\VideoOutput;
@@ -19,6 +20,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
@@ -31,7 +33,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
     paginationItemsPerPage: 8,
     parameters: [
         'search[:property]' => new QueryParameter(
-            properties: ['title', 'actress.name', 'website'],
+            properties: ['title', 'actress.name', 'actress.id', 'website'],
             filter: new PartialSearchFilter(),
         ),
         'order[createdAt]' => new QueryParameter(
@@ -56,8 +58,12 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
     security: "is_granted('ROLE_ADMIN')",
     normalizationContext: ['groups' => ['default', 'video:o']],
     parameters: [
-        'categories' => new QueryParameter(
+        'categories[]' => new QueryParameter(
             property: 'categories.name',
+            filter: new ExactFilter(),
+        ),
+        'categoryIds[]' => new QueryParameter(
+            property: 'categories.id',
             filter: new ExactFilter(),
         ),
     ],
@@ -69,6 +75,12 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
     provider: JasmineVideosProvider::class,
     output: VideoOutput::class,
     normalizationContext: ['groups' => ['default', 'video:o']],
+)]
+#[Get(
+    uriTemplate: '/videos/{id}',
+    requirements: ['id' => Requirement::UUID],
+    security: "is_granted('ROLE_USER')",
+    normalizationContext: ['groups' => ['default', 'video:o', 'date:read']],
 )]
 #[ORM\Entity(repositoryClass: VideoRepository::class)]
 class Video extends AbstractEntity

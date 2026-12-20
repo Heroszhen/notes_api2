@@ -6,24 +6,32 @@ namespace App\Entity\Blog;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Entity\AbstractEntity;
 use App\Repository\Blog\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(
+    order: ['name' => 'ASC'],
     operations: [
         new Get(uriTemplate: '/blog/categories/{id}'),
+        new GetCollection(
+            uriTemplate: '/blog/categories',
+            paginationEnabled: false
+        )
     ],
     normalizationContext: ['groups' => ['default', 'category:read']],
-    security: "is_granted('ROLE_ADMIN')",
+    security: "is_granted('ROLE_USER')",
 )]
 #[ORM\Table(name: 'blog_category')]
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 class Category extends AbstractEntity
 {
     #[ORM\Column(length: 20)]
+    #[Groups(['category:read'])]
     private ?string $name = null;
 
     /**

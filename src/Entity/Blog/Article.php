@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Entity\Blog;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
@@ -27,6 +29,10 @@ use Symfony\Component\Validator\Constraints as Assert;
             properties: ['title', 'category.id', 'category.name'],
             filter: new PartialSearchFilter(),
         ),
+        'categories[]' => new QueryParameter(
+            property: 'category.id',
+            filter: new ExactFilter(),
+        ),
         'order[createdAt]' => new QueryParameter(
             property: 'createdAt',
             filter: new SortFilter(),
@@ -36,6 +42,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[GetCollection(
     uriTemplate: '/blog/articles',
     normalizationContext: ['groups' => ['default', 'article:list', 'date:read']],
+)]
+#[Get(
+    uriTemplate: '/blog/articles/{id}',
+    requirements: ['id' => Requirement::UUID],
+    normalizationContext: ['groups' => ['default', 'article:read', 'article:write', 'date:read']],
 )]
 #[Post(
     uriTemplate: '/blog/articles',
