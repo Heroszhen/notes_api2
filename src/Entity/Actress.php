@@ -6,11 +6,13 @@ namespace App\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Dto\ActressDetailOutput;
+use App\Provider\ActressCountryProvider;
 use App\Provider\ActressDetailProvider;
 use App\Repository\ActressRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -23,6 +25,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ApiResource(
     security: "is_granted('ROLE_USER')",
+)]
+#[GetCollection(
+    uriTemplate: '/actresses/country',
+    name: 'actresses_country',
+    provider: ActressCountryProvider::class,
 )]
 #[GetCollection(
     uriTemplate: '/actresses/name',
@@ -45,6 +52,10 @@ use Symfony\Component\Validator\Constraints as Assert;
         'country' => new QueryParameter(
             filter: new ExactFilter(),
             property: 'country',
+        ),
+        'order[name]' => new QueryParameter(
+            filter: new SortFilter(),
+            property: 'name',
         ),
     ],
 )]

@@ -21,7 +21,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/blog/categories',
             paginationEnabled: false
-        )
+        ),
     ],
     normalizationContext: ['groups' => ['default', 'category:read']],
     security: "is_granted('ROLE_USER')",
