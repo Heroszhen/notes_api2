@@ -14,6 +14,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ApiResource(
+    order: ['createdAt' => 'DESC'],
     security: "is_granted('ROLE_USER')",
     parameters: [
         'search[:property]' => new QueryParameter(
